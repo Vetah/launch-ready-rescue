@@ -95,6 +95,7 @@
   }
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: translateY(1px); }
+  .paused { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: var(--s4) 0 0; max-width: 40ch; }
   .after { font-size: 0.88rem; color: var(--ink-2); margin: var(--s3) 0 0; }
   .hp { position: absolute; left: -9999px; }
 
@@ -150,19 +151,20 @@
     <div>
       <p class="mono eyebrow">Launch-Ready Rescue · for Lovable, Bolt, Cursor &amp; Replit apps</p>
       <h1>Get your AI-built app working and live in 5 business days.</h1>
+      <p class="paused"><strong>Not taking new projects right now.</strong> Join the waitlist and I'll email you when I reopen.</p>
       <p class="sub">Every fix breaking two other things? I fix your app where it is, then set up your AI tool so it <em>stops breaking it</em>. No rebuild. You keep building.</p>
     </div>
 
     <div class="card" id="start">
       <div class="card-head">
-        <h3 style="margin:0">Start with a Stuck Check</h3>
-        <span class="price">$149</span>
+        <h3 style="margin:0">Join the waitlist</h3>
+        <span class="price" style="font-size:1rem">Paused</span>
       </div>
-      <p class="hint" style="margin:0">A plain-English diagnosis of what's wrong and a fixed quote, within 48 hours. Credited toward the fix.</p>
+      <p class="hint" style="margin:0">I'm not taking new rescues at the moment. Tell me about your app and I'll reach out if I reopen.</p>
 
       <!-- FORM DESTINATION: Formspree form "Stuck Check requests" (delivers to Brandon's inbox). -->
       <form action="https://formspree.io/f/mzegbqny" method="POST">
-        <input type="hidden" name="_subject" value="New Stuck Check request">
+        <input type="hidden" name="_subject" value="Waitlist: rescue request">
         <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
 
         <label for="email">Your email</label>
@@ -184,9 +186,9 @@
         <textarea id="problem" name="problem" required placeholder="e.g. Works in preview, but login fails after I deploy. Every time I ask it to fix it, something else breaks."></textarea>
         <p class="hint">A few sentences is plenty. No passwords or keys, please.</p>
 
-        <button class="btn" type="submit">Diagnose my app</button>
+        <button class="btn" type="submit">Join the waitlist</button>
       </form>
-      <p class="after">I'll reply within 1 business day to confirm it's a fit. You don't pay anything until I've said yes. <a href="/privacy/" style="color:inherit">Privacy</a>.</p>
+      <p class="after">No payment and no obligation. I'll only email you if I reopen. <a href="/privacy/" style="color:inherit">Privacy</a>.</p>
     </div>
   </div>
 </header>
@@ -250,8 +252,8 @@
           </ul>
         </div>
       </div>
-      <p class="note"><strong>Fixed, or you don't pay for the fix.</strong> If I can't get the agreed issues working, you get the fix fee back in full. And if a fixed issue comes back within 30 days while you're using the guardrails, I fix it again free.<br>I take 4 rescues a month. Launch pricing is for the first 5 clients.</p>
-      <a class="btn cta2" href="#start">Diagnose my app</a>
+      <p class="note"><strong>Fixed, or you don't pay for the fix.</strong> If I can't get the agreed issues working, you get the fix fee back in full. And if a fixed issue comes back within 30 days while you're using the guardrails, I fix it again free.<br>New rescues are paused right now. These are the prices that apply when I reopen.</p>
+      <a class="btn cta2" href="#start">Join the waitlist</a>
     </div>
   </section>
 
