@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch-Ready Rescue | Get your AI-built app working and live</title>
+<meta name="description" content="Built with Lovable, Bolt, Cursor or Replit and now every fix breaks something else? I fix the app in place, then set up your AI tool so it stops breaking it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F3EE;
+    --surface: #FFFFFF;
+    --ink: #1A1A17;
+    --ink-2: #4A4842;
+    --line: #DDD7CC;
+    --accent: #D9480F;
+    --accent-ink: #FFFFFF;
+    --radius: 12px;
+    --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 96px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.6 "IBM Plex Sans", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--s4); }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", Georgia, serif; line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-weight: 800; font-size: clamp(2.3rem, 6.2vw, 4rem); }
+  h2 { font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.25rem); margin-bottom: var(--s4); }
+  h3 { font-weight: 600; font-size: 1.2rem; margin-bottom: var(--s2); }
+  p { margin: 0 0 var(--s3); }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+
+  /* Hero */
+  .hero { padding: var(--s6) 0 var(--s6); }
+  .hero-grid { display: grid; gap: var(--s5); }
+  .eyebrow { margin-bottom: var(--s3); }
+  .sub { font-size: 1.15rem; color: var(--ink-2); max-width: 34ch; margin-top: var(--s4); }
+  .strike { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--ink-2); }
+
+  /* Form card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--s4);
+    box-shadow: 0 1px 0 var(--line), 0 12px 32px -18px rgba(26,26,23,0.25);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); margin-bottom: var(--s3); }
+  .price { font-family: "Bricolage Grotesque", serif; font-weight: 800; font-size: 2rem; }
+  .price small { font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 0.9rem; color: var(--ink-2); }
+  label { display: block; font-weight: 600; font-size: 0.95rem; margin: var(--s3) 0 var(--s1); }
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+  textarea { min-height: 112px; resize: vertical; }
+  .hint { font-size: 0.85rem; color: var(--ink-2); margin-top: var(--s1); }
+  .btn {
+    display: block; width: 100%;
+    margin-top: var(--s4);
+    min-height: 54px;
+    border: 0; border-radius: 10px;
+    background: var(--accent); color: var(--accent-ink);
+    font: 600 1.05rem/1 "IBM Plex Sans", sans-serif;
+    cursor: pointer;
+    text-align: center; text-decoration: none;
+    padding: 18px var(--s4);
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+  .after { font-size: 0.88rem; color: var(--ink-2); margin: var(--s3) 0 0; }
+  .hp { position: absolute; left: -9999px; }
+
+  /* Sections */
+  section { padding: var(--s6) 0; border-top: 1px solid var(--line); }
+  .proof { display: grid; gap: var(--s4); }
+  .proof-item { display: grid; grid-template-columns: 28px 1fr; gap: var(--s3); align-items: start; }
+  .proof-item svg { margin-top: 3px; }
+  .proof-item p { color: var(--ink-2); margin: 0; }
+
+  .steps { counter-reset: step; display: grid; gap: var(--s4); }
+  .step { padding-left: 56px; position: relative; }
+  .step::before {
+    counter-increment: step; content: "0" counter(step);
+    position: absolute; left: 0; top: 0;
+    font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 0.95rem;
+    color: var(--ink); border: 1px solid var(--ink); border-radius: 6px; padding: 2px 8px;
+  }
+  .step p { color: var(--ink-2); margin: 0; }
+
+  .pricing { display: grid; gap: var(--s3); }
+  .tier { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+  .tier .price { font-size: 1.75rem; }
+  .tier ul { margin: var(--s3) 0 0; padding-left: 1.1em; color: var(--ink-2); }
+  .tier li { margin-bottom: var(--s1); }
+  .note { font-size: 0.92rem; color: var(--ink-2); margin-top: var(--s4); }
+  .cta2 { max-width: 420px; margin-top: var(--s5); }
+
+  .faq details { border-bottom: 1px solid var(--line); padding: var(--s3) 0; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: var(--s3); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: "IBM Plex Mono", monospace; color: var(--ink-2); }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { color: var(--ink-2); margin: var(--s2) 0 0; max-width: 62ch; }
+
+  footer { padding: var(--s5) 0 var(--s6); border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-2); }
+
+  @media (min-width: 860px) {
+    .hero { padding: var(--s7) 0; }
+    .hero-grid { grid-template-columns: 1.1fr 0.9fr; align-items: start; gap: var(--s6); }
+    .proof { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .step { padding-left: 0; padding-top: 44px; }
+    .pricing { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="mono eyebrow">Launch-Ready Rescue · for Lovable, Bolt, Cursor &amp; Replit apps</p>
+      <h1>Get your AI-built app working and live in 5 business days.</h1>
+      <p class="sub">Every fix breaking two other things? I fix your app where it is, then set up your AI tool so it <em>stops breaking it</em>. No rebuild. You keep building.</p>
+    </div>
+
+    <div class="card" id="start">
+      <div class="card-head">
+        <h3 style="margin:0">Start with a Stuck Check</h3>
+        <span class="price">$149</span>
+      </div>
+      <p class="hint" style="margin:0">A plain-English diagnosis of what's wrong and a fixed quote, within 48 hours. Credited toward the fix.</p>
+
+      <!-- FORM DESTINATION: Formspree form "Stuck Check requests" (delivers to Brandon's inbox). -->
+      <form action="https://formspree.io/f/mzegbqny" method="POST">
+        <input type="hidden" name="_subject" value="New Stuck Check request">
+        <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+
+        <label for="tool">What did you build it with?</label>
+        <select id="tool" name="tool" required>
+          <option value="" selected disabled>Pick one</option>
+          <option>Lovable</option>
+          <option>Bolt</option>
+          <option>Cursor</option>
+          <option>Replit</option>
+          <option>Claude Code</option>
+          <option>v0</option>
+          <option>Something else</option>
+        </select>
+
+        <label for="problem">What's broken?</label>
+        <textarea id="problem" name="problem" required placeholder="e.g. Works in preview, but login fails after I deploy. Every time I ask it to fix it, something else breaks."></textarea>
+        <p class="hint">A few sentences is plenty. No passwords or keys, please.</p>
+
+        <button class="btn" type="submit">Diagnose my app</button>
+      </form>
+      <p class="after">I'll reply within 1 business day to confirm it's a fit. You don't pay anything until I've said yes.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="mono" style="margin-bottom:var(--s3)">Why this is different</p>
+      <h2>Fix the app. Fix the AI. Keep building.</h2>
+      <div class="proof">
+        <div class="proof-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+          <div><h3>Fixed in place</h3><p>Your app stays on the platform you chose. No rebuild upsell, no switching tools.</p></div>
+        </div>
+        <div class="proof-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div><h3>Guardrails for your AI</h3><p>You get rules and memory files for your AI tool that map your app and its "don't touch" zones, so the next prompt doesn't undo the fix.</p></div>
+        </div>
+        <div class="proof-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <div><h3>A real developer who uses these tools</h3><p>5 years shipping production software at a cybersecurity company, and I build with Claude Code and Cursor every day.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="mono" style="margin-bottom:var(--s3)">How it works</p>
+      <h2>Three steps, no calls required.</h2>
+      <div class="steps">
+        <div class="step"><h3>Stuck Check</h3><p>Tell me what's broken. Within 48 hours you get a written diagnosis and a fixed quote. $149, credited toward the fix.</p></div>
+        <div class="step"><h3>Fix Sprint</h3><p>I fix up to 3 agreed issues and get the app deployed. Done in 5 business days.</p></div>
+        <div class="step"><h3>Hand-back</h3><p>Your Guardrails Pack, a recorded walkthrough of what changed, and 14 days of follow-up questions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="mono" style="margin-bottom:var(--s3)">Pricing</p>
+      <h2>Fixed prices. No hourly surprises.</h2>
+      <div class="pricing">
+        <div class="tier">
+          <h3>Stuck Check</h3>
+          <div class="price">$149 <small><span class="strike">$249</span> launch price</small></div>
+          <ul>
+            <li>Written diagnosis in plain English</li>
+            <li>Fixed quote for the fix</li>
+            <li>Fee credited if you go ahead</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <h3>Launch-Ready Rescue</h3>
+          <div class="price">$1,200 <small><span class="strike">$1,600</span> launch price</small></div>
+          <ul>
+            <li>Up to 3 agreed issues fixed + deployed</li>
+            <li>AI Guardrails Pack for your tool</li>
+            <li>Walkthrough recording + 14-day follow-up</li>
+            <li>Bonus: Safe Prompting cheat sheet + Pre-Launch Checklist</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note"><strong>Fixed, or you don't pay for the fix.</strong> If I can't get the agreed issues working, you get the fix fee back in full. And if a fixed issue comes back within 30 days while you're using the guardrails, I fix it again free.<br>I take 4 rescues a month. Launch pricing is for the first 5 clients.</p>
+      <a class="btn cta2" href="#start">Diagnose my app</a>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <p class="mono" style="margin-bottom:var(--s3)">Questions</p>
+      <h2>Before you ask.</h2>
+      <details open>
+        <summary>Do I have to hand over my passwords?</summary>
+        <p>No. You add me as a collaborator on your project the normal way, and your keys stay in your own settings. Never paste passwords or API keys into the form or an email.</p>
+      </details>
+      <details>
+        <summary>What if you can't fix it?</summary>
+        <p>Then you don't pay for the fix. If the Stuck Check shows your app isn't a fit, I'll tell you and refund the $149.</p>
+      </details>
+      <details>
+        <summary>Do I need to get on a call?</summary>
+        <p>No. Everything works over email and a recorded walkthrough. If you'd like a quick call, that's fine too.</p>
+      </details>
+      <details>
+        <summary>What isn't a fit?</summary>
+        <p>Native mobile apps, apps handling payments or medical or other regulated data, large codebases with an existing dev team, and full rebuilds. New features are quoted separately.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Launch-Ready Rescue · Brandon Cross</div>
+</footer>
+
+</body>
+</html>
